@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guiding Resources - Varians &amp; Simpangan Baku</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;family=Crimson+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { font-family: 'Quicksand', sans-serif; }
+    .serif-text { font-family: 'Crimson Text', serif; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes bounce-in {
+      0% { opacity: 0; transform: scale(0.8); }
+      50% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .slide-down { animation: slideDown 0.6s ease-out forwards; }
+    .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+    .bounce-in { animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards; }
+    .float { animation: float 3s ease-in-out infinite; }
+
+    .resource-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .resource-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .concept-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .calculation-step {
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 4px solid transparent;
+      margin-bottom: 12px;
+      transition: all 0.3s;
+    }
+    .calculation-step:hover {
+      transform: translateX(8px);
+    }
+
+    .formula-box {
+      padding: 24px;
+      border-radius: 12px;
+      margin: 16px 0;
+      background: rgba(255,255,255,0.5);
+      border: 2px solid;
+    }
+
+    .steam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .steam-item {
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .steam-item:hover {
+      transform: scale(1.05);
+    }
+
+    .info-box {
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid transparent;
+      margin: 12px 0;
+      transition: all 0.3s;
+    }
+    .info-box:hover {
+      transform: translateX(4px);
+    }
+
+    .highlight-text {
+      background: linear-gradient(120deg, rgba(59, 130, 246, 0.3), rgba(168, 85, 247, 0.3));
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .step-counter {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .example-solution {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      .example-solution {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head><!-- NAVBAR -->
+ <body>
+  <nav class="sticky top-0 z-50 backdrop-blur-md border-b" style="background: rgba(255, 255, 255, 0.95); border-color: #e5e7eb;">
+   <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+     <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);"><span class="text-white font-bold text-lg">📚</span>
+     </div><span class="font-bold text-lg" style="color: #1f2937;">Guiding Resources</span>
+    </div>
+    <div class="hidden md:flex gap-2"><a href="#culture" class="px-4 py-2 rounded-lg text-sm font-semibold transition hover:bg-blue-50" style="color: #4b5563;">Budaya</a> <a href="#formula" class="px-4 py-2 rounded-lg text-sm font-semibold transition hover:bg-blue-50" style="color: #4b5563;">Rumus</a> <a href="#examples" class="px-4 py-2 rounded-lg text-sm font-semibold transition hover:bg-blue-50" style="color: #4b5563;">Contoh</a> <a href="#conclusion" class="px-4 py-2 rounded-lg text-sm font-semibold transition hover:bg-blue-50" style="color: #4b5563;">Kesimpulan</a>
+    </div>
+   </div>
+  </nav><!-- HERO SECTION -->
+  <section class="relative overflow-hidden" style="background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 50%, #a855f7 100%); min-height: 400px;">
+   <div class="absolute inset-0 opacity-15">
+    <svg width="100%" height="100%" style="filter: blur(1px);"><defs>
+      <pattern id="dots" x="0" y="0" width="50" height="50" patternunits="userSpaceOnUse">
+       <circle cx="25" cy="25" r="2" fill="white" />
+      </pattern>
+     </defs> <rect width="100%" height="100%" fill="url(#dots)" />
+    </svg>
+   </div>
+   <div class="max-w-6xl mx-auto px-4 py-20 relative z-10 text-center">
+    <div class="slide-down">
+     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold mb-6" style="background: rgba(255,255,255,0.2); color: white;"><span>📖</span> Kelas 8 SMP — Statistika Dasar
+     </div>
+     <h1 id="main-title" class="serif-text text-5xl md:text-6xl font-bold leading-tight mb-4" style="color: white;">Guiding Resources</h1>
+     <p id="subtitle" class="text-xl md:text-2xl font-semibold mb-6" style="color: rgba(255,255,255,0.95);">Varians dan Simpangan Baku Berbasis Budaya Serabi Ngampin</p>
+     <p class="text-lg leading-relaxed mb-8 max-w-2xl mx-auto" style="color: rgba(255,255,255,0.9);">Pelajari sumber daya lengkap tentang varians, simpangan baku, dan aplikasinya dalam budaya lokal Serabi Ngampin Ambarawa.</p><a href="#culture" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition hover:scale-105" style="background: white; color: #3b82f6;"> Mulai Belajar <i data-lucide="arrow-down" style="width: 18px; height: 18px;"></i> </a>
+    </div>
+   </div>
+  </section><!-- BUDAYA SECTION -->
+  <section id="culture" class="py-24 px-4">
+   <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+     <div class="inline-flex items-center justify-center w-16 h-16 rounded-full font-bold text-2xl bounce-in" style="background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 100%); color: white;">
+      🍳
+     </div>
+     <h2 id="section_culture" class="serif-text text-4xl md:text-5xl font-bold mt-6 mb-4" style="color: #1f2937;">Budaya Serabi Ngampin Ambarawa</h2>
+     <p class="text-lg max-w-2xl mx-auto" style="color: #6b7280;">Pemahaman mendalam tentang makanan tradisional khas Ambarawa dan relevansinya dengan statistika.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 mb-12"><!-- Serabi Description -->
+     <div class="resource-card rounded-2xl p-8" style="background: white; border: 2px solid #dbeafe;">
+      <h3 class="text-2xl font-bold mb-4" style="color: #1f2937;">Apa itu Serabi Ngampin?</h3>
+      <p class="text-lg leading-relaxed mb-4" style="color: #4b5563;">Serabi Ngampin merupakan makanan tradisional khas Ambarawa, Jawa Tengah yang masih dibuat menggunakan tungku tanah liat dan api kayu bakar. Makanan ini telah menjadi bagian penting dari warisan budaya lokal.</p>
+      <div class="space-y-3" style="color: #4b5563;">
+       <p><strong>Varian Rasa:</strong></p>
+       <ul class="list-disc ml-5">
+        <li>Original (rasa klasik tradisional)</li>
+        <li>Cokelat (tambahan cokelat kental)</li>
+        <li>Keju (topping keju parut)</li>
+        <li>Pisang (filler buah pisang)</li>
+       </ul>
+      </div>
+     </div><!-- Statistics Connection -->
+     <div class="resource-card rounded-2xl p-8" style="background: linear-gradient(135deg, #fef3c7 0%, rgba(245, 158, 11, 0.05) 100%); border: 2px solid #fef3c7;">
+      <h3 class="text-2xl font-bold mb-4" style="color: #92400e;">Mengapa Penting untuk Statistika?</h3>
+      <p class="text-lg leading-relaxed mb-4" style="color: #78350f;">Penjual Serabi Ngampin mencatat jumlah penjualan setiap hari untuk mengelola usahanya dengan lebih baik. Data penjualan ini dapat dianalisis menggunakan konsep varians dan simpangan baku.</p>
+      <div class="space-y-3" style="color: #78350f;">
+       <div class="info-box" style="background: #fefce8; border-left-color: #f59e0b;">
+        <p><strong>Varians:</strong> Menunjukkan seberapa besar penyebaran data terhadap nilai rata-rata</p>
+       </div>
+       <div class="info-box" style="background: #fefce8; border-left-color: #f59e0b;">
+        <p><strong>Simpangan Baku:</strong> Menunjukkan tingkat stabilitas penjualan setiap hari</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- STEAM Approach -->
+    <div class="rounded-2xl p-8 mb-12" style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 2px solid #d1fae5;">
+     <h3 class="text-2xl font-bold mb-8 text-center" style="color: #065f46;">Hubungan dengan Pendekatan STEAM</h3>
+     <div class="steam-grid">
+      <div class="steam-item" style="background: rgba(59, 130, 246, 0.1);">
+       <div class="text-4xl mb-3">
+        🔬
+       </div>
+       <h4 class="font-bold mb-2" style="color: #1e40af;">Science</h4>
+       <p style="color: #1e40af; font-size: 14px;">Mengamati proses pembuatan dan perubahan bahan saat dimasak</p>
+      </div>
+      <div class="steam-item" style="background: rgba(168, 85, 247, 0.1);">
+       <div class="text-4xl mb-3">
+        💻
+       </div>
+       <h4 class="font-bold mb-2" style="color: #5b21b6;">Technology</h4>
+       <p style="color: #5b21b6; font-size: 14px;">Menggunakan kalkulator atau spreadsheet untuk menghitung</p>
+      </div>
+      <div class="steam-item" style="background: rgba(236, 72, 153, 0.1);">
+       <div class="text-4xl mb-3">
+        ⚙️
+       </div>
+       <h4 class="font-bold mb-2" style="color: #be185d;">Engineering</h4>
+       <p style="color: #be185d; font-size: 14px;">Merancang strategi produksi berdasarkan data penjualan</p>
+      </div>
+      <div class="steam-item" style="background: rgba(245, 158, 11, 0.1);">
+       <div class="text-4xl mb-3">
+        🎨
+       </div>
+       <h4 class="font-bold mb-2" style="color: #b45309;">Art</h4>
+       <p style="color: #b45309; font-size: 14px;">Mengenal variasi bentuk dan tampilan Serabi yang menarik</p>
+      </div>
+      <div class="steam-item" style="background: rgba(16, 185, 129, 0.1);">
+       <div class="text-4xl mb-3">
+        📊
+       </div>
+       <h4 class="font-bold mb-2" style="color: #065f46;">Mathematics</h4>
+       <p style="color: #065f46; font-size: 14px;">Menganalisis data menggunakan varians dan simpangan baku</p>
+      </div>
+     </div>
+    </div><!-- Decision Making -->
+    <div class="rounded-2xl p-8" style="background: white; border: 2px solid #dbeafe;">
+     <h3 class="text-2xl font-bold mb-6" style="color: #1f2937;">Manfaat untuk Pengambilan Keputusan</h3>
+     <div class="space-y-4">
+      <div class="info-box" style="background: #eff6ff; border-left-color: #3b82f6;">
+       <p><strong>Perencanaan Produksi:</strong> Dengan memahami penyebaran data, penjual dapat merencanakan berapa banyak serabi yang harus diproduksi setiap hari.</p>
+      </div>
+      <div class="info-box" style="background: #eff6ff; border-left-color: #3b82f6;">
+       <p><strong>Manajemen Stok Bahan:</strong> Bahan baku dapat disiapkan dengan lebih akurat untuk mengurangi pemborosan.</p>
+      </div>
+      <div class="info-box" style="background: #eff6ff; border-left-color: #3b82f6;">
+       <p><strong>Evaluasi Performa:</strong> Jika penjualan jauh menyimpang dari rata-rata, penjual dapat investigasi penyebabnya.</p>
+      </div>
+      <div class="info-box" style="background: #eff6ff; border-left-color: #3b82f6;">
+       <p><strong>Prediksi Pendapatan:</strong> Pendapatan bulanan dapat diprediksi dengan lebih akurat berdasarkan data historis.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- RUMUS SECTION -->
+  <section id="formula" class="py-24 px-4" style="background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 100%);">
+   <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+     <div class="inline-flex items-center justify-center w-16 h-16 rounded-full font-bold text-2xl bounce-in" style="background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); color: white;">
+      📐
+     </div>
+     <h2 id="section_formula" class="serif-text text-4xl md:text-5xl font-bold mt-6 mb-4" style="color: #1f2937;">Rumus Varians dan Simpangan Baku</h2>
+     <p class="text-lg max-w-2xl mx-auto" style="color: #6b7280;">Pemahaman dasar tentang formula yang digunakan dalam perhitungan.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8"><!-- Varians Formula -->
+     <div class="rounded-2xl p-8" style="background: white; border: 2px solid #dbeafe;">
+      <h3 class="text-2xl font-bold mb-6" style="color: #1f2937;">Rumus Varians</h3>
+      <div class="formula-box" style="border-color: #3b82f6; background: #eff6ff;">
+       <p class="text-center text-sm mb-4" style="color: #4b5563;">Varians = Σ (xᵢ − x̄)² / n</p>
+       <div style="background: white; padding: 16px; border-radius: 8px; font-size: 18px; overflow-x: auto;">
+        $$\sigma^2 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n}$$
+       </div>
+      </div>
+      <div class="space-y-4 mt-6" style="color: #4b5563;">
+       <div>
+        <p class="font-bold mb-2">Keterangan:</p>
+        <ul class="list-disc ml-5 space-y-1">
+         <li><strong>σ²</strong> = Varians</li>
+         <li><strong>xᵢ</strong> = Data ke-i</li>
+         <li><strong>x̄</strong> = Rata-rata data</li>
+         <li><strong>n</strong> = Banyak data</li>
+         <li><strong>Σ</strong> = Penjumlahan</li>
+        </ul>
+       </div>
+      </div>
+     </div><!-- Simpangan Baku Formula -->
+     <div class="rounded-2xl p-8" style="background: white; border: 2px solid #fce7f3;">
+      <h3 class="text-2xl font-bold mb-6" style="color: #1f2937;">Rumus Simpangan Baku</h3>
+      <div class="formula-box" style="border-color: #ec4899; background: #fce7f3;">
+       <p class="text-center text-sm mb-4" style="color: #4b5563;">Simpangan Baku = √Varians</p>
+       <div style="background: white; padding: 16px; border-radius: 8px; font-size: 18px; overflow-x: auto;">
+        $$\sigma = \sqrt{\sigma^2} = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n}}$$
+       </div>
+      </div>
+      <div class="space-y-4 mt-6" style="color: #4b5563;">
+       <div>
+        <p class="font-bold mb-2">Keterangan:</p>
+        <ul class="list-disc ml-5 space-y-1">
+         <li><strong>σ</strong> = Simpangan Baku</li>
+         <li><strong>σ²</strong> = Varians</li>
+         <li><strong>√</strong> = Akar kuadrat</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div><!-- Hubungan Rumus -->
+    <div class="mt-12 rounded-2xl p-8" style="background: linear-gradient(135deg, #fef3c7 0%, rgba(245, 158, 11, 0.05) 100%); border: 2px solid #fef3c7;">
+     <h3 class="text-2xl font-bold mb-6" style="color: #92400e;">Hubungan Antara Dua Rumus</h3>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="text-center p-4">
+       <p class="text-4xl font-bold mb-2" style="color: #b45309;">Varians</p>
+       <p class="text-sm mb-4" style="color: #78350f;">σ²</p>
+       <div class="text-2xl mb-4">
+        ↓
+       </div>
+       <p style="color: #78350f;"><strong>Akar Kuadrat</strong></p>
+      </div>
+      <div class="flex items-center justify-center"><i data-lucide="arrow-right" style="width: 48px; height: 48px; color: #f59e0b;"></i>
+      </div>
+      <div class="text-center p-4">
+       <p class="text-4xl font-bold mb-2" style="color: #b45309;">Simpangan Baku</p>
+       <p class="text-sm mb-4" style="color: #78350f;">σ</p>
+       <div class="text-2xl mb-4">
+        ↑
+       </div>
+       <p style="color: #78350f;"><strong>Lebih Mudah Diinterpretasi</strong></p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- CONTOH SOAL SECTION -->
+  <section id="examples" class="py-24 px-4">
+   <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+     <div class="inline-flex items-center justify-center w-16 h-16 rounded-full font-bold text-2xl bounce-in" style="background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%); color: white;">
+      🧮
+     </div>
+     <h2 id="section_examples" class="serif-text text-4xl md:text-5xl font-bold mt-6 mb-4" style="color: #1f2937;">Contoh Soal dan Penyelesaian</h2>
+     <p class="text-lg max-w-2xl mx-auto" style="color: #6b7280;">Belajar melalui contoh nyata penjualan Serabi Ngampin dalam satu minggu.</p>
+    </div><!-- Soal -->
+    <div class="rounded-2xl p-8 mb-12" style="background: white; border: 2px solid #fce7f3;">
+     <h3 class="text-2xl font-bold mb-6" style="color: #1f2937;">📋 Soal</h3>
+     <p class="text-lg mb-4" style="color: #4b5563;">Penjualan Serabi Ngampin selama satu minggu (Senin-Jumat) adalah:</p>
+     <div class="highlight-text text-center text-2xl font-bold py-4 px-6 rounded-lg mb-6" style="background: linear-gradient(120deg, rgba(59, 130, 246, 0.3), rgba(168, 85, 247, 0.3)); border: 2px solid #bfdbfe;">
+      40, 45, 50, 55, 60
+     </div>
+     <p style="color: #4b5563;"><strong>Pertanyaan:</strong> Hitunglah varians dan simpangan baku dari data penjualan tersebut!</p>
+    </div><!-- Solusi Varians -->
+    <div class="rounded-2xl p-8 mb-12" style="background: linear-gradient(135deg, #fce7f3 0%, rgba(236, 72, 153, 0.05) 100%); border: 2px solid #fce7f3;">
+     <h3 class="text-2xl font-bold mb-8" style="color: #1f2937;">Penyelesaian: Menghitung Varians</h3>
+     <div class="space-y-4"><!-- Step 1 -->
+      <div class="calculation-step" style="background: white; border-left-color: #ec4899;">
+       <div class="flex items-start gap-4">
+        <div class="step-counter" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: white;">
+         1
+        </div>
+        <div class="flex-1">
+         <h5 class="font-bold text-lg mb-2" style="color: #be185d;">Hitung Rata-rata (Mean)</h5>
+         <div style="background: #f3e8ff; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; color: #5b21b6;">
+          x̄ = (40 + 45 + 50 + 55 + 60) ÷ 5<br>
+           x̄ = 250 ÷ 5<br><strong>x̄ = 50</strong>
+         </div>
+        </div>
+       </div>
+      </div><!-- Step 2 -->
+      <div class="calculation-step" style="background: white; border-left-color: #ec4899;">
+       <div class="flex items-start gap-4">
+        <div class="step-counter" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: white;">
+         2
+        </div>
+        <div class="flex-1">
+         <h5 class="font-bold text-lg mb-2" style="color: #be185d;">Hitung Selisih Setiap Data dengan Mean</h5>
+         <div style="background: #f3e8ff; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; color: #5b21b6;">
+          40 - 50 = -10<br>
+           45 - 50 = -5<br>
+           50 - 50 = 0<br>
+           55 - 50 = +5<br>
+           60 - 50 = +10
+         </div>
+        </div>
+       </div>
+      </div><!-- Step 3 -->
+      <div class="calculation-step" style="background: white; border-left-color: #ec4899;">
+       <div class="flex items-start gap-4">
+        <div class="step-counter" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: white;">
+         3
+        </div>
+        <div class="flex-1">
+         <h5 class="font-bold text-lg mb-2" style="color: #be185d;">Kuadratkan Setiap Selisih</h5>
+         <div style="background: #f3e8ff; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; color: #5b21b6;">
+          (-10)² = 100<br>
+           (-5)² = 25<br>
+           (0)² = 0<br>
+           (+5)² = 25<br>
+           (+10)² = 100
+         </div>
+        </div>
+       </div>
+      </div><!-- Step 4 -->
+      <div class="calculation-step" style="background: white; border-left-color: #ec4899;">
+       <div class="flex items-start gap-4">
+        <div class="step-counter" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: white;">
+         4
+        </div>
+        <div class="flex-1">
+         <h5 class="font-bold text-lg mb-2" style="color: #be185d;">Jumlahkan Semua Kuadrat</h5>
+         <div style="background: #f3e8ff; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; color: #5b21b6;">
+          Σ(xᵢ - x̄)² = 100 + 25 + 0 + 25 + 100<br><strong>Σ(xᵢ - x̄)² = 250</strong>
+         </div>
+        </div>
+       </div>
+      </div><!-- Step 5 -->
+      <div class="calculation-step" style="background: white; border-left-color: #ec4899;">
+       <div class="flex items-start gap-4">
+        <div class="step-counter" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: white;">
+         5
+        </div>
+        <div class="flex-1">
+         <h5 class="font-bold text-lg mb-2" style="color: #be185d;">Hitung Varians</h5>
+         <div style="background: #f3e8ff; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; color: #5b21b6;">
+          σ² = 250 ÷ 5<br><strong style="font-size: 18px;">σ² = 50</strong>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Solusi Simpangan Baku -->
+    <div class="rounded-2xl p-8 mb-12" style="background: linear-gradient(135deg, #fef3c7 0%, rgba(245, 158, 11, 0.05) 100%); border: 2px solid #fef3c7;">
+     <h3 class="text-2xl font-bold mb-8" style="color: #1f2937;">Penyelesaian: Menghitung Simpangan Baku</h3>
+     <div class="space-y-4"><!-- Step 1 -->
+      <div class="calculation-step" style="background: white; border-left-color: #f59e0b;">
+       <div class="flex items-start gap-4">
+        <div class="step-counter" style="background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); color: white;">
+         1
+        </div>
+        <div class="flex-1">
+         <h5 class="font-bold text-lg mb-2" style="color: #b45309;">Gunakan Varians yang Sudah Dihitung</h5>
+         <div style="background: #fefce8; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; color: #b45309;"><strong>σ² = 50</strong>
+         </div>
+        </div>
+       </div>
+      </div><!-- Step 2 -->
+      <div class="calculation-step" style="background: white; border-left-color: #f59e0b;">
+       <div class="flex items-start gap-4">
+        <div class="step-counter" style="background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); color: white;">
+         2
+        </div>
+        <div class="flex-1">
+         <h5 class="font-bold text-lg mb-2" style="color: #b45309;">Ambil Akar Kuadrat dari Varians</h5>
+         <div style="background: #fefce8; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; color: #b45309;">
+          σ = √σ²<br>
+           σ = √50<br><strong style="font-size: 18px;">σ ≈ 7.07</strong>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Hasil Akhir -->
+    <div class="rounded-2xl p-8" style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 2px solid #d1fae5;">
+     <h3 class="text-2xl font-bold mb-8 text-center" style="color: #065f46;">✓ Hasil Akhir</h3>
+     <div class="grid md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-lg" style="background: white; border: 2px solid #d1fae5;">
+       <p class="text-sm mb-2" style="color: #6b7280;">Varians (σ²)</p>
+       <p class="text-5xl font-bold" style="color: #059669;">50</p>
+       <p class="text-sm mt-4" style="color: #6b7280;">Ukuran penyebaran kuadrat dari rata-rata</p>
+      </div>
+      <div class="p-6 rounded-lg" style="background: white; border: 2px solid #d1fae5;">
+       <p class="text-sm mb-2" style="color: #6b7280;">Simpangan Baku (σ)</p>
+       <p class="text-5xl font-bold" style="color: #059669;">7.07</p>
+       <p class="text-sm mt-4" style="color: #6b7280;">Rata-rata penyimpangan dari rata-rata</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- KESIMPULAN SECTION -->
+  <section id="conclusion" class="py-24 px-4" style="background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 50%, #a855f7 100%);">
+   <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+     <div class="inline-flex items-center justify-center w-16 h-16 rounded-full font-bold text-2xl bounce-in" style="background: rgba(255,255,255,0.2); border: 2px solid white; color: white;">
+      💡
+     </div>
+     <h2 id="section_conclusion" class="serif-text text-4xl md:text-5xl font-bold mt-6 mb-4" style="color: white;">Kesimpulan</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+     <div class="rounded-2xl p-8 fade-in" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px);">
+      <h3 class="text-2xl font-bold mb-4" style="color: white;">Pentingnya Varians &amp; Simpangan Baku</h3>
+      <div class="space-y-4" style="color: rgba(255,255,255,0.95);">
+       <p>✓ Membantu <strong>mengetahui kestabilan penjualan</strong> Serabi Ngampin</p>
+       <p>✓ Jika nilai simpangan baku <strong>kecil</strong> → Penjualan <strong>stabil</strong></p>
+       <p>✓ Jika nilai simpangan baku <strong>besar</strong> → Penjualan <strong>tidak stabil</strong></p>
+       <p>✓ Memungkinkan <strong>pengambilan keputusan yang lebih baik</strong></p>
+      </div>
+     </div>
+     <div class="rounded-2xl p-8 fade-in" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px);">
+      <h3 class="text-2xl font-bold mb-4" style="color: white;">Aplikasi Praktis</h3>
+      <div class="space-y-4" style="color: rgba(255,255,255,0.95);">
+       <p>📊 <strong>Analisis Penjualan:</strong> Memahami pola penjualan harian</p>
+       <p>🏭 <strong>Produksi:</strong> Merencanakan jumlah produksi yang tepat</p>
+       <p>📦 <strong>Stok Bahan:</strong> Manajemen bahan baku yang efisien</p>
+       <p>💰 <strong>Pendapatan:</strong> Prediksi keuangan yang akurat</p>
+      </div>
+     </div>
+    </div>
+    <div class="rounded-2xl p-8 mt-8 text-center" style="background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3);">
+     <p class="text-xl font-semibold mb-4" style="color: white;">Varians dan Simpangan Baku adalah Alat Statistika Penting</p>
+     <p style="color: rgba(255,255,255,0.9);">untuk memahami dan menganalisis data dalam berbagai aspek kehidupan, termasuk bisnis tradisional seperti Serabi Ngampin!</p>
+    </div>
+   </div>
+  </section><!-- FOOTER -->
+  <footer class="py-8 px-4 text-center" style="background: #1f2937; color: #d1d5db;">
+   <p class="font-semibold">Guiding Resources — Varians &amp; Simpangan Baku</p>
+   <p class="text-sm mt-1">Sumber Daya Pembelajaran • Kelas 8 SMP • Statistika Dasar</p>
+  </footer>
+  <script>
+    // === CONFIG & SDK ===
+    const defaultConfig = {
+      main_title: 'Guiding Resources',
+      subtitle: 'Varians dan Simpangan Baku Berbasis Budaya Serabi Ngampin',
+      section_culture: 'Budaya Serabi Ngampin Ambarawa',
+      section_formula: 'Rumus Varians dan Simpangan Baku',
+      section_examples: 'Contoh Soal dan Penyelesaian',
+      section_conclusion: 'Kesimpulan',
+      background_color: '#f0f9ff',
+      surface_color: '#ffffff',
+      text_color: '#1f2937',
+      primary_action_color: '#3b82f6',
+      secondary_action_color: '#7c3aed',
+      font_family: 'Quicksand',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const cfg = (key) => config[key] || defaultConfig[key];
+      const font = cfg('font_family');
+      const baseStack = 'Quicksand, sans-serif';
+      const fs = cfg('font_size');
+      const stack = font + ', ' + baseStack;
+
+      document.body.style.fontFamily = stack;
+      document.body.style.fontSize = fs + 'px';
+      document.body.style.background = cfg('background_color');
+
+      document.getElementById('main-title').textContent = cfg('main_title');
+      document.getElementById('subtitle').textContent = cfg('subtitle');
+      document.getElementById('section_culture').textContent = cfg('section_culture');
+      document.getElementById('section_formula').textContent = cfg('section_formula');
+      document.getElementById('section_examples').textContent = cfg('section_examples');
+      document.getElementById('section_conclusion').textContent = cfg('section_conclusion');
+
+      document.getElementById('main-title').style.fontFamily = `Crimson Text, ${stack}`;
+      document.getElementById('main-title').style.fontSize = (fs * 2.5) + 'px';
+      document.getElementById('subtitle').style.fontSize = (fs * 1.4) + 'px';
+
+      document.querySelectorAll('.serif-text').forEach(el => {
+        el.style.fontFamily = `Crimson Text, ${stack}`;
+      });
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => applyConfig(config),
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['subtitle', config.subtitle || defaultConfig.subtitle],
+        ['section_culture', config.section_culture || defaultConfig.section_culture],
+        ['section_formula', config.section_formula || defaultConfig.section_formula],
+        ['section_examples', config.section_examples || defaultConfig.section_examples],
+        ['section_conclusion', config.section_conclusion || defaultConfig.section_conclusion]
+      ])
+    });
+
+    // Init Lucide
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e69d8c4d447e789',t:'MTc3NTIzNzkwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
